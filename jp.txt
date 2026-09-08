@@ -1,0 +1,69 @@
+=> 1 user create signup 
+=>2 user create signup (is_admin = true) add
+=> 3 docter create 
+{
+  "name": "Dr. Demo",
+  "expertise": ["General Medicine"],
+  "image": "https://img.freepik.com/premium-vector/doctor-surgeon-pharmacist-therapist-with-stethoscope-smiling-medic-worker-medical-staff_458444-338.jpg",
+  "email": "doctor.demo@hms.local",
+  "password": "$2a$10$g0mOqa0zE2mM0bVK5tHQe.DgWUlwXJ64Sk1T4v4ix9O8AXArCF5qi",
+  "contact": "9876543210",
+  "desc": "Demo doctor for login testing.",
+  "date": ["2025-10-01", "2025-10-02"],
+  "ammount": 500,
+  "is_doctor": true
+}
+and password chnages any admin password copy past
+
+=>4 serevice add 
+[
+  {
+    "_id": { "$oid": "68db9509a283185657c13318" },
+    "name": "General Checkup",
+    "features": [
+      "Basic health examination",
+      "Blood pressure measurement",
+      "Consultation with physician"
+    ],
+    "image": "https://img.freepik.com/free-vector/doctor-patient-concept-illustration_114360-8391.jpg"
+  },
+  {
+    "name": "Cardiology",
+    "features": [
+      "ECG Test",
+      "Echocardiogram",
+      "Consultation with cardiologist"
+    ],
+    "image": "https://img.freepik.com/free-vector/cardiologist-concept-illustration_114360-7712.jpg"
+  },
+  {
+    "name": "Dental Care",
+    "features": [
+      "Routine cleaning",
+      "Cavity filling",
+      "Root canal treatment"
+    ],
+    "image": "https://img.freepik.com/free-vector/dentist-doctor-patient-concept-illustration_114360-7887.jpg"
+  },
+  {
+    "name": "Orthopedics",
+    "features": [
+      "Bone density test",
+      "Fracture treatment",
+      "Joint replacement consultation"
+    ],
+    "image": "https://img.freepik.com/free-vector/orthopedic-surgeon-concept-illustration_114360-7675.jpg"
+  },
+  {
+    "name": "Pediatrics",
+    "features": [
+      "Child health checkup",
+      "Vaccinations",
+      "Growth and nutrition consultation"
+    ],
+    "image": "https://img.freepik.com/free-vector/pediatrician-concept-illustration_114360-7720.jpg"
+  }
+]
+=>5 contac us add in website
+=>6 Add appoiments add websites in 
+=>7 docter login medician any share

@@ -1,0 +1,3 @@
+@echo off
+echo Starting MongoDB Database...
+.\mongodb_bin\mongodb-win32-x86_64-windows-7.0.12\bin\mongod.exe --dbpath .\mongodb_data
