@@ -1,197 +1,177 @@
-.home{
-    display: flex;
-   
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-   
+.admin-chat-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 130px);
 }
 
-.container
-{
-  width: 80%;
-   height: 80%;
-  
-    box-shadow: 0 0 3px rgba(0,0,0,0.1);
-    overflow: hidden;
-    position: relative;
-    display:flex;
-    flex-direction:row;
-    border: 2px solid #ccc;
-    border-radius: 5px;
+.admin-chat-home .container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  background-color: #0b1825;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
 }
 
-.sidebar{
-    flex:1;
-    border-right: 1px solid #ccc;
-   
+.admin-chat-home .sidebar {
+  flex: 1;
+  min-width: 220px;
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  background-color: #050d16;
 }
 
-.massenger{
-    flex:2;
-   
+.admin-chat-home .massenger {
+  flex: 2.2;
+  display: flex;
+  flex-direction: column;
+  background-color: #061018;
 }
 
-.navbar{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-   
-    border-bottom: 1px solid #ccc;
-    height: 50px;
-
+.admin-chat-home .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  height: 54px;
+  color: #f8fafc;
 }
 
-
-.button{
-   /* Green */
-    border: none;
-  
-    
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-   
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 5px;
-    width: 100%;
-    margin-top: 10px;
+.admin-chat-home .button {
+  border: none;
+  text-align: center;
+  display: inline-block;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background-color: #0d9488;
+  color: #ffffff;
 }
 
-.search{
-   
-    
-    border-bottom: 1px solid #ccc;
-    padding: 10px;
+.admin-chat-home .search {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 10px 12px;
 }
 
-.inputform{
-    background-color:transparent;
-    border: none;
-    outline: none;
-    width: 100%;
-    height: 100%;
-    font-size: 16px;
-    padding: 0 10px;
-    color: rgb(10, 190, 40);
-    font-weight: 500;
-    border-bottom: 1px solid rgb(34, 31, 31);
-
-    &::placeholder{
-        color: white;
-    }
-    
-
-
+.admin-chat-home .inputform {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  padding: 4px 6px;
+  color: #f8fafc;
 }
 
-.userchat{
-    display: flex;
-padding: 10px;
-    cursor: pointer;
-    
-    flex-direction: column;
-
-    &:hover{
-        background-color: #ccc;
-    }
+.admin-chat-home .inputform::placeholder {
+  color: #64748b;
 }
 
-span{
-    font-size: 18px;
-    font-weight: 500;
+.admin-chat-home .userchat {
+  display: flex;
+  padding: 12px 14px;
+  cursor: pointer;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-p{
-    font-size: 14px;
-    color: #ccc;
-    font-weight: 250;
+.admin-chat-home .userchat:hover {
+  background-color: rgba(56, 189, 248, 0.08);
 }
 
-.chatinfo{
-    display: flex;
-   
-
-    align-items: center;
-    padding: 10px;
-    height:50px;
-    background-color: #6359f0;
-}
-.messages{
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    min-height: calc(100% - 160px);
-    overflow-y: scroll;
-    background-color: #f0f0f0;
+.admin-chat-home span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
 }
 
-.input{
-    padding:10px;
-    height: 50px;
-    background-color: lightblue;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.admin-chat-home p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
 }
 
-
-.inputfield{
-    width: 90%;
-    height: 100%;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    padding: 0 10px;
-    color: black;
-    font-weight: 500;
-    background-color: transparent;
-
-    &::placeholder{
-        color: white;
-        padding: 10px;
-    }
-
+.admin-chat-home .chatinfo {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 54px;
+  background-color: #0b1825;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  color: #f8fafc;
 }
 
-
-.message{
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 10px;
-    color: black;
-    font-weight: 500;
-    padding: 10px;
-    
-
-    &.owner{
-        flex-direction: row-reverse;
-        p{
-            background-color: #6359f0;
-            color: white;
-            border-radius: 10px 0px 10px 10px;
-        }
-    }
+.admin-chat-home .messages {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+  background-color: #061018;
 }
 
-
-.messagecontent{
-    max-width: 80%;
-    display: flex;
-    gap: 10px;
-    flex-direction: column;
+.admin-chat-home .input {
+  padding: 10px 16px;
+  height: 56px;
+  background-color: #0b1825;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.texts{
-    background-color: white;
-    padding: 10px 20px;
-    border-radius: 10px;
-    color: black;
-    font-weight: 500;
-    font-size: 16px;
-    border-radius: 0px 10px 10px 10px;
+.admin-chat-home .inputfield {
+  width: 90%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 0 10px;
+  color: #f8fafc;
+  background-color: transparent;
+}
+
+.admin-chat-home .inputfield::placeholder {
+  color: #64748b;
+}
+
+.admin-chat-home .message {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #f1f5f9;
+  padding: 4px;
+}
+
+.admin-chat-home .message.owner {
+  flex-direction: row-reverse;
+}
+
+.admin-chat-home .message.owner p {
+  background-color: #0d9488;
+  color: #ffffff;
+  border-radius: 10px 0 10px 10px;
+  padding: 8px 14px;
+}
+
+.admin-chat-home .messagecontent {
+  max-width: 80%;
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+}
+
+.admin-chat-home .texts {
+  background-color: #0c1b2a;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 8px 14px;
+  border-radius: 0 10px 10px 10px;
+  color: #e2e8f0;
+  font-size: 14px;
 }

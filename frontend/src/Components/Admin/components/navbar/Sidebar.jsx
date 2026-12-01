@@ -1,137 +1,141 @@
-import React from "react";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ProSidebar, Menu, MenuItem } from "react-pro-sidebar";
-import { Box, IconButton, Typography, useTheme } from "@mui/material";
-import { Link } from "react-router-dom";
-import { tokens } from "../../theme";
+import { Box, IconButton, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Link, useLocation } from "react-router-dom";
 import "react-pro-sidebar/dist/css/styles.css";
-import { HomeOutlined, Message } from "@mui/icons-material";
+import MedicalServicesOutlinedIcon from "@mui/icons-material/MedicalServicesOutlined";
+import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import PersonAddAlt1OutlinedIcon from "@mui/icons-material/PersonAddAlt1Outlined";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import MenuOutlinedIcon from "@mui/icons-material/MenuOutlined";
+import HealingTwoToneIcon from "@mui/icons-material/HealingTwoTone";
 
-import { HelpOutlined } from "@mui/icons-material";
-
-import { MenuOutlined } from "@mui/icons-material";
-
-const Item = ({ title, to, icon, selected, setSelected }) => {
-  const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
-  return (
-    <MenuItem
-      active={selected === title}
-      style={{
-        color: colors.grey[100],
-      }}
-      onClick={() => setSelected(title)}
-      icon={icon}
-    >
-      <Typography>{title}</Typography>
-      <Link to={to} />
-    </MenuItem>
-  );
-};
+const MENU_ITEMS = [
+  { title: "Doctors", to: "/", icon: <MedicalServicesOutlinedIcon fontSize="small" /> },
+  { title: "Appointments", to: "/users", icon: <EventNoteOutlinedIcon fontSize="small" /> },
+  { title: "Enquiries", to: "/enquery", icon: <MailOutlineIcon fontSize="small" /> },
+  { title: "Ambulance", to: "/ambulance", icon: <LocalShippingOutlinedIcon fontSize="small" /> },
+  { title: "Add Doctor", to: "/AddDoctor", icon: <PersonAddAlt1OutlinedIcon fontSize="small" /> },
+  { title: "Messages", to: "/chat", icon: <ChatBubbleOutlineIcon fontSize="small" /> },
+];
 
 const Sidebar1 = () => {
   const theme = useTheme();
-  const colors = tokens(theme.palette.mode);
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [selected, setSelected] = useState("Dashboard");
+  const isNarrow = useMediaQuery(theme.breakpoints.down("md"));
+  const [isCollapsed, setIsCollapsed] = useState(isNarrow);
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsCollapsed(isNarrow);
+  }, [isNarrow]);
 
   return (
     <Box
       sx={{
+        minHeight: "100vh",
+        borderRight: "1px solid rgba(148, 163, 184, 0.14)",
+        "& .pro-sidebar": {
+          height: "100%",
+        },
         "& .pro-sidebar-inner": {
-          background: `${colors.primary[400]} !important`,
+          background: "#050d16 !important",
         },
         "& .pro-icon-wrapper": {
           backgroundColor: "transparent !important",
         },
         "& .pro-inner-item": {
-          padding: "5px 35px 5px 20px !important",
+          padding: "8px 20px !important",
+          margin: "2px 10px !important",
+          borderRadius: "8px !important",
+          color: "#94a3b8 !important",
         },
         "& .pro-inner-item:hover": {
-          color: "#868dfb !important",
+          color: "#f8fafc !important",
+          backgroundColor: "rgba(56, 189, 248, 0.08) !important",
         },
-        "& .pro-menu-item.active": {
-          color: "#6870fa !important",
+        "& .pro-menu-item.active .pro-inner-item": {
+          color: "#2dd4bf !important",
+          backgroundColor: "rgba(45, 212, 191, 0.12) !important",
+          fontWeight: 600,
         },
-        minHeight: "100vh",
       }}
     >
       <ProSidebar collapsed={isCollapsed}>
         <Menu iconShape="square">
-          {/* LOGO AND MENU ICON */}
           <MenuItem
             onClick={() => setIsCollapsed(!isCollapsed)}
-            icon={isCollapsed ? <MenuOutlined /> : undefined}
-            style={{
-              margin: "10px 0 20px 0",
-              color: colors.grey[100],
-            }}
+            icon={isCollapsed ? <MenuOutlinedIcon sx={{ color: "#cbd5e1" }} /> : undefined}
+            style={{ margin: "10px 0 18px 0" }}
           >
             {!isCollapsed && (
               <Box
                 display="flex"
                 justifyContent="space-between"
                 alignItems="center"
-                ml="15px"
               >
-                <Typography variant="h3" color={colors.grey[100]}>
-                  admin
-                </Typography>
-                <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
-                  <MenuOutlined />
+                <Stack direction="row" spacing={1.25} alignItems="center">
+                  <Box
+                    sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: "8px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      bgcolor: "rgba(45, 212, 191, 0.14)",
+                      color: "#2dd4bf",
+                    }}
+                  >
+                    <HealingTwoToneIcon fontSize="small" />
+                  </Box>
+                  <Box>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{ color: "#f8fafc", fontWeight: 700, lineHeight: 1.1 }}
+                    >
+                      Health Haven
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: "#64748b" }}>
+                      Admin Console
+                    </Typography>
+                  </Box>
+                </Stack>
+                <IconButton
+                  size="small"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsCollapsed(!isCollapsed);
+                  }}
+                  sx={{ color: "#94a3b8" }}
+                >
+                  <MenuOutlinedIcon fontSize="small" />
                 </IconButton>
               </Box>
             )}
           </MenuItem>
 
-          <Box paddingLeft={isCollapsed ? undefined : "10%"}>
-            <Item
-              title="Doctors"
-              to="/"
-              icon={<HomeOutlined />}
-              selected={selected}
-              setSelected={setSelected}
-            />
+          <Box>
+            {MENU_ITEMS.map((item) => {
+              const isActive =
+                item.to === "/"
+                  ? location.pathname === "/"
+                  : location.pathname.toLowerCase() === item.to.toLowerCase();
 
-            <Item
-              title="Users"
-              to="/Users"
-              icon={<HelpOutlined />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-            <Item
-              title="Enqiry"
-              to="/Enquery"
-              icon={<Message />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-            <Item
-              title="Ambulance Service"
-              to="/ambulance"
-              icon={<Message />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-<Item
-              title="Add Doctor"
-              to="/AddDoctor"
-              icon={<Message />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-<Item
-              title="Chat"
-              to="/chat"
-              icon={<Message />}
-              selected={selected}
-              setSelected={setSelected}
-            />
-
-
+              return (
+                <MenuItem
+                  key={item.to}
+                  active={isActive}
+                  icon={item.icon}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: isActive ? 600 : 500 }}>
+                    {item.title}
+                  </Typography>
+                  <Link to={item.to} />
+                </MenuItem>
+              );
+            })}
           </Box>
         </Menu>
       </ProSidebar>

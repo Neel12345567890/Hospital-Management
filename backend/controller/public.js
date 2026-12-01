@@ -40,18 +40,32 @@ const get_single_doctor=async(req,res)=>{
 
 
 const all_services = async (req, res) => {
-    try {
-      
-        const user_service = await service
-          .find()
-          return res.status(200).json({user_service});
-          
-        
-      }
-    catch (error) {
-      return res.status(500).json({ message: error.message });
-    }
-  };
-  
+  try {
+    const user_service = await service.find();
+    return res.status(200).json({ user_service });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
 
-module.exports ={all_services,get_doctor,get_single_doctor} 
+const add_service = async (req, res) => {
+  try {
+    const { title, description, features, image, price } = req.body;
+    if (!title || !description || !image) {
+      return res.status(400).json({ message: "Title, description, and image are required" });
+    }
+    const created = await service.create({
+      title,
+      name: title,
+      description,
+      features: Array.isArray(features) ? features : [],
+      image,
+      price: Number(price) || 0,
+    });
+    return res.status(201).json({ message: "Service added successfully", service: created });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { all_services, add_service, get_doctor, get_single_doctor }; 

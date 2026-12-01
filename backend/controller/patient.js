@@ -94,18 +94,20 @@ const create_appointments = async (req, res) => {
 
 const payment = async (req, res) => {
   const { status, _id } = req.body;
-  
-  console.log(_id, status);
+
   try {
-    if (!_id | !status) {
+    if (!_id || !status) {
       return res.status(400).json({ message: "Invalid payment request" });
     }
-    await appointments.findByIdAndUpdate(
-      { _id },
+    const updated = await appointments.findOneAndUpdate(
+      { _id, user: req.id },
       { payment: status },
-      
+      { new: true }
     );
-    return res.status(200).json({ message: "paid successfully" });
+    if (!updated) {
+      return res.status(404).json({ message: "Appointment not found" });
+    }
+    return res.status(200).json({ message: "paid successfully", appointment: updated });
   } catch (error) {
     console.log(error.message);
     return res.status(500).json({ message: error.message });

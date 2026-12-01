@@ -1,4 +1,31 @@
-.select{
-    background-color:transparent;
-    color: black;
+.select {
+  --rmsc-main: #2dd4bf;
+  --rmsc-hover: #0c1b2a;
+  --rmsc-selected: rgba(45, 212, 191, 0.16);
+  --rmsc-border: rgba(148, 163, 184, 0.24);
+  --rmsc-gray: #94a3b8;
+  --rmsc-bg: #061018;
+  --rmsc-p: 10px;
+  --rmsc-radius: 8px;
+  --rmsc-h: 42px;
+  color: #f8fafc;
+}
+
+.select .dropdown-container {
+  background-color: #061018 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+.select .dropdown-content {
+  background-color: #0b1825 !important;
+  color: #f8fafc !important;
+}
+
+.select .select-item {
+  color: #e2e8f0 !important;
+}
+
+.select .select-item:hover {
+  background-color: rgba(56, 189, 248, 0.12) !important;
 }

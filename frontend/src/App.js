@@ -10,7 +10,7 @@ import SignUpForm from "./Components/User/Login/Signin";
 import Screen from "./Components/User/pages/homecontent/Homepage";
 import Contact from "./Components/User/pages/Contact";
 import Services from "./Components/User/pages/Services";
-import About from "./Components/User/pages/About/About";
+import About from "./Components/User/pages/About/About.jsx";
 import Doctor from "./Components/User/pages/Doctor/Doctor";
 import PrivateRoutes from "./Privateroutes";
 import Form from "./Components/User/pages/Doctor/Form";
@@ -51,10 +51,10 @@ function App() {
         </Grid>
       ) : (
         <>
-          <Grid item xs={12} >
-            <Navbar sx={{ backgroundColor:"#acb2bd"}} />
+          <Grid item xs={12}>
+            <Navbar />
           </Grid>
-          <Grid item xs={12} sx={{ minHeight: '80vh' , backgroundColor:"#dcfcec",  }}>
+          <Grid item xs={12} sx={{ minHeight: '80vh', backgroundColor: "#061018", color: "#f1f5f9" }}>
           <Box>
               <Routes>
                 <Route path="/" Component={Screen} />
@@ -83,7 +83,7 @@ function App() {
                </Routes>
            </Box>
           </Grid>
-          <Grid item xs={12} sx={{height:'10vh'}}>
+          <Grid item xs={12}>
             <Footer />
           </Grid>
         </>
